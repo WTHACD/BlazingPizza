@@ -1,6 +1,12 @@
 using BlazingPizza;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Set Costa Rican culture as default for currency formatting
+var costaRicanCulture = new CultureInfo("es-CR");
+CultureInfo.DefaultThreadCurrentCulture = costaRicanCulture;
+CultureInfo.DefaultThreadCurrentUICulture = costaRicanCulture;
 
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
@@ -20,8 +26,7 @@ app.UseRouting();
 
 app.MapRazorPages();
 app.MapBlazorHub();
-app.MapFallbackToPage("/_Host");
-app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
+app.MapFallbackToPage("/_Host"); app.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
 
 // Initialize the database
 var scopeFactory = app.Services.GetRequiredService<IServiceScopeFactory>();
@@ -33,7 +38,4 @@ using (var scope = scopeFactory.CreateScope())
         SeedData.Initialize(db);
     }
 }
-
-
 app.Run();
-
